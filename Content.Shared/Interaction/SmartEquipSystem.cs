@@ -144,41 +144,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
             return;
         }
 
-        // case 2 (storage item):
-        if (TryComp<StorageComponent>(slotItem, out var storage))
-        {
-            switch (handItem)
-            {
-                case null when storage.Container.ContainedEntities.Count == 0:
-                    _popup.PopupEntity(emptyEquipmentSlotString, uid, uid);
-                    return;
-                case null:
-                    var removing = storage.Container.ContainedEntities[^1];
-                    _container.RemoveEntity(slotItem, removing);
-                    _hands.TryPickup(uid, removing, handsComp: hands);
-                    return;
-            }
-
-            if (!_storage.CanInsert(slotItem, handItem.Value, out var reason))
-            {
-                if (reason != null)
-                    _popup.PopupEntity(Loc.GetString(reason), uid, uid);
-
-                return;
-            }
-
-            _storage.Insert(slotItem, handItem.Value, out var stacked, out _, user: uid);
-
-            // if the hand item stacked with the things in inventory, but there's no more space left for the rest
-            // of the stack, place the stack back in hand rather than dropping it on the floor
-            if (stacked != null && !_storage.CanInsert(slotItem, handItem.Value, out _))
-            {
-                if (TryComp<StackComponent>(handItem.Value, out var handStack) && handStack.Count > 0)
-                    _hands.TryPickup(uid, handItem.Value, handsComp: hands);
-            }
-
-            return;
-        }
+        // Wormix EDIT Start
 
         // case 3 (itemslot item):
         if (TryComp<ItemSlotsComponent>(slotItem, out var slots))
@@ -229,6 +195,44 @@ public sealed partial class SmartEquipSystem : EntitySystem
                 return;
             }
         }
+
+        // case 2 (storage item):
+        if (TryComp<StorageComponent>(slotItem, out var storage))
+        {
+            switch (handItem)
+            {
+                case null when storage.Container.ContainedEntities.Count == 0:
+                    _popup.PopupEntity(emptyEquipmentSlotString, uid, uid);
+                    return;
+                case null:
+                    var removing = storage.Container.ContainedEntities[^1];
+                    _container.RemoveEntity(slotItem, removing);
+                    _hands.TryPickup(uid, removing, handsComp: hands);
+                    return;
+            }
+
+            if (!_storage.CanInsert(slotItem, handItem.Value, out var reason))
+            {
+                if (reason != null)
+                    _popup.PopupEntity(Loc.GetString(reason), uid, uid);
+
+                return;
+            }
+
+            _storage.Insert(slotItem, handItem.Value, out var stacked, out _, user: uid);
+
+            // if the hand item stacked with the things in inventory, but there's no more space left for the rest
+            // of the stack, place the stack back in hand rather than dropping it on the floor
+            if (stacked != null && !_storage.CanInsert(slotItem, handItem.Value, out _))
+            {
+                if (TryComp<StackComponent>(handItem.Value, out var handStack) && handStack.Count > 0)
+                    _hands.TryPickup(uid, handItem.Value, handsComp: hands);
+            }
+
+            return;
+        }
+
+        // Wormix EDIT End
 
         // case 4 (just an item):
         if (handItem != null)
