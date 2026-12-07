@@ -28,7 +28,7 @@
       types:
         Blunt: 10
   - type: StaminaDamageOnCollide
-    damage: 27 # 4 hits to stun
+    damage: 37 # Wormix-Edit
 
 - type: entity
   parent: BaseBullet

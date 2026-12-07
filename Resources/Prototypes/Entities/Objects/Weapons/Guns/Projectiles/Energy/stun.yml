@@ -126,12 +126,12 @@
     impactEffect: BulletImpactEffectDisabler
     damage:
       types:
-        Heat: 0
+        Heat: 4.5 # Wormix-Edit
     soundHit:
       collection: WeakHit
     forceSound: true
   - type: StaminaDamageOnCollide
-    damage: 8
+    damage: 27 # Wormix-Edit
 
 - type: entity
   parent: BaseBullet
@@ -211,7 +211,7 @@
     impactEffect: BulletImpactEffectDisabler
     damage:
       types:
-        Heat: 0
+        Heat: 2.5 # Wormix-Edit
     soundHit:
       collection: WeakHit
     forceSound: true
@@ -226,15 +226,19 @@
     walkSpeedModifier: 0.7
     sprintSpeedModifier: 0.7
   - type: StaminaDamageOnCollide
-    damage: 4
+    damage: 12 # Wormix-Edit
 
 - type: entity
   parent: BulletDisablerSmgBase
   id: BulletDisablerSmgStunning
   categories: [ HideSpawnMenu ]
   components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 3.5 # Wormix-Edit
   - type: StaminaDamageOnCollide
-    damage: 9
+    damage: 20 # Wormix-Edit
 
 - type: entity
   parent: BulletDisablerSmgStunning
@@ -244,7 +248,7 @@
   components:
   - type: ProjectileSpread
     proto: BulletDisablerSmgStunning
-    count: 3 # Capable of a 4-hit stun if all 12 shots collide, will in most cases take 5 shots.
+    count: 3
     spread: 9
 
 # Energy crossbow
